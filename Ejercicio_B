@@ -1,0 +1,12 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import librosa
+
+archivo = r"D:\CUARTO.semestre\5to_semestre\Senales\audio_con_ruido.wav"
+y, fs = librosa.load(archivo, sr=None)
+
+N = 4096
+inicio = int(2.0 * fs) 
+segmento = y[inicio : inicio + N] * np.hanning(N)
+fft_mag = np.abs(np.fft.rfft(segmento))
+frecuencias = np.fft.rfftfreq(N, 1/fs)
